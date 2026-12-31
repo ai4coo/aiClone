@@ -16,38 +16,38 @@ The **GUI** (`aiclone-gui`) is a single window with eight Grok Bot clone buttons
 
 ## Install
 
-Download the file for your computer from the [latest release](https://github.com/ai4coo/aiClone/releases/latest). Each download holds three programs: `aiclone` (command line), `aiclone-gui` (the window) and `aiclone-launcher` (used by the clones). `SHA256SUMS` on the same page lists the checksum of each file.
+Download the file for your computer from the [Releases page](https://github.com/ai4coo/aiClone/releases). aiClone has three programs: `aiclone` (command line), `aiclone-gui` (the window) and `aiclone-launcher` (used by the clones). `SHA256SUMS` on the same page lists the checksum of each file.
 
 | Computer | File |
 |---|---|
-| Mac (Apple Silicon, M1 or later) | `aiclone-0.1.3-beta-macos-arm64.tar.gz` |
-| Windows 10/11 (64-bit) | `aiclone-0.1.3-beta-windows-x86_64.zip` |
-| Linux x86_64, Debian or Ubuntu (24.04 and newer) | `aiclone_0.1.3-beta_amd64.deb` |
-| Linux x86_64, other | `aiclone-0.1.3-beta-linux-x86_64.tar.gz` |
+| Mac (Apple Silicon, M1 or later) | `aiClone-<version>-macos-arm64.dmg` |
+| Windows 10/11 (64-bit) | `aiclone-<version>-windows-x86_64.zip` |
+| Linux x86_64, Debian or Ubuntu (22.04 and newer) | `aiclone_<version>_amd64.deb` |
 
 ### Mac
 
+Open the `.dmg` and drag **aiClone** to Applications. The app is signed with an Apple Developer ID and notarized. The window needs `aiclone-launcher` to build clone wrappers, so also copy the two programs from the **Command Line Tools** folder of the `.dmg` onto your `PATH`:
+
 ```bash
 mkdir -p "$HOME/.local/bin"
-tar -xzf ~/Downloads/aiclone-0.1.3-beta-macos-arm64.tar.gz -C "$HOME/.local/bin"
-xattr -d com.apple.quarantine "$HOME/.local/bin/aiclone" "$HOME/.local/bin/aiclone-launcher" "$HOME/.local/bin/aiclone-gui" 2>/dev/null
+cp "/Volumes/aiClone/Command Line Tools/aiclone" "/Volumes/aiClone/Command Line Tools/aiclone-launcher" "$HOME/.local/bin/"
 # if ~/.local/bin is not on your PATH:
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-The Mac programs are not signed with an Apple Developer ID yet, so macOS blocks them when they come from a browser download. The `xattr` line above removes that block. See [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md).
+aiClone looks for `aiclone-launcher` in `~/.local/bin`, `~/.cargo/bin` and `PATH`. See [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md).
 
 ### Windows
 
-Unzip `aiclone-0.1.3-beta-windows-x86_64.zip` to a folder (for example `%LOCALAPPDATA%\Programs\aiClone`) and run `aiclone-gui.exe`. Add that folder to `PATH` to use `aiclone.exe` from a terminal. The Windows programs are not code-signed yet, so Windows SmartScreen may show "Unknown publisher" (choose "Run anyway").
+Unzip `aiclone-<version>-windows-x86_64.zip` and run the `.msi` inside. It installs the three programs in `Program Files\aiClone` and adds aiClone to the Start menu. Add that folder to `PATH` to use `aiclone.exe` from a terminal. The installer is not code-signed yet, so Windows SmartScreen may show "Unknown publisher" (choose "Run anyway").
 
 ### Linux
 
 ```bash
-sudo apt install ./aiclone_0.1.3-beta_amd64.deb
+sudo apt install ./aiclone_<version>_amd64.deb
 ```
 
-Or extract `aiclone-0.1.3-beta-linux-x86_64.tar.gz` and copy the three programs onto your `PATH` (for example `~/.local/bin`). Both Linux builds need glibc 2.39 or newer (Ubuntu 24.04, Debian 13 or later). The window needs GTK 3 and X11 (on GNOME with Wayland it runs through XWayland).
+The `.deb` needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12 or later). The window needs GTK 3 and X11 (on GNOME with Wayland it runs through XWayland).
 
 Confirm a supported app is installed (Mac):
 
@@ -235,4 +235,4 @@ aiClone runs only on your computer and does not send anything to the author or a
 
 ## License
 
-aiClone is released under the MIT License with the Commons Clause License Condition v1.0 ([LICENSE](LICENSE)), copyright 2026 Take Two Partners, LLC. You may use, copy and share aiClone, but the Commons Clause does not let you sell it, or a product or service whose value comes mainly from it. This license applies from the release after 0.1.3-beta. Version 0.1.3-beta and earlier releases keep the MIT License they shipped with. Third-party components and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+aiClone is released under the MIT License with the Commons Clause License Condition v1.0 ([LICENSE](LICENSE)), copyright 2026 Take Two Partners, LLC. You may use, copy and share aiClone, but the Commons Clause does not let you sell it, or a product or service whose value comes mainly from it. This license applies from version 0.1.4-beta on. Version 0.1.3-beta and earlier releases keep the MIT License they shipped with. Third-party components and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
