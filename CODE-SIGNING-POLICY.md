@@ -2,21 +2,20 @@
 
 ## macOS
 
-The Mac programs are ad-hoc signed only. They are **not signed with an Apple Developer ID and not notarized yet**, so
-macOS blocks them when they are downloaded with a browser. The [README](README.md#mac) shows the `xattr` command that
-removes that block. This file will be updated when Developer ID signing starts.
+From 0.1.4-beta on, the Mac `.dmg`, the app and the two command line programs in it are signed with an Apple Developer
+ID and notarized by Apple, so macOS opens them without a warning. Earlier releases were ad-hoc signed only.
 
 The clone wrappers that aiClone makes in `~/Applications` are always ad-hoc signed on your own Mac, because each one is
 a changed copy of the official app. The first time you open one, macOS may ask you to confirm (right-click → Open).
 
 ## Windows
 
-Windows releases are not code-signed yet, so Windows SmartScreen may show "Unknown publisher" (choose "Run anyway").
+The Windows installer (the `.msi` inside the `.zip`) is not code-signed yet, so Windows SmartScreen may show "Unknown publisher" (choose "Run anyway").
 This file will be updated when signing starts.
 
 ## Linux
 
-The `.deb` and `.tar.gz` files are not signed. Check them against `SHA256SUMS` (below).
+The `.deb` file is not signed. Check them against `SHA256SUMS` (below).
 
 ## How a release is made
 
